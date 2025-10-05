@@ -1,0 +1,90 @@
+*{
+    margin: 0;
+    padding: 0;
+    border: none;
+    text-decoration: none;
+    box-sizing: border-box;
+    transition: all 1s ease-in-out;
+
+}
+
+body{
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: rgb(182, 203, 246) !important;
+    position: relative;
+}
+main{
+    max-height: 90vh;
+    max-width: 1000px;
+    padding: 2rem;
+    border-radius: 5px;
+    display: flex;
+    gap: 50px;
+    overflow-y: auto;
+    color: aliceblue !important;
+    transition: opacity 0.5s ease;
+}
+
+form{
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.form-group{
+    display: flex;
+    gap: 20px;
+}
+label{
+    width: 90px;
+    font-size: 17px;
+    font-weight: 600;
+}
+input{
+    border-radius: 5px;
+    padding: 3px;
+    border: none;
+}
+input,
+select {
+    width: 300px;
+    padding: 5px 10px;
+    border-radius: 5px;
+    color: #000;
+}
+select{
+    cursor: pointer;
+}
+.link{
+    color: cornsilk;
+    text-decoration: none;
+}
+.link:hover{
+    text-decoration: underline;
+}
+.loginformcont{
+    flex-direction: column;
+    gap: 20px;
+}
+.shows{
+    /* display: flex ; */
+    opacity: 1 ;
+    visibility: visible ;
+}
+.hidden{
+    opacity: 0;
+    visibility: hidden;
+    max-height: 0px;
+    max-width: 0px;
+    margin: 0;
+    padding: 0;
+    pointer-events: none;
+}
+
+.alert{
+    position: absolute !important;
+    top: 0px;
+}

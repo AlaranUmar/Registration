@@ -1,0 +1,54 @@
+*{
+    margin: 0;
+    padding: 0;
+    text-decoration: none;
+    box-sizing: border-box;
+}
+body{
+    min-height: 100vh;
+    display: flex;
+    background-color: aliceblue;
+}
+aside{
+    display: flex;
+    flex-direction: column;
+    width: 300px;
+    padding: 20px;
+    gap: 20px;
+}
+h3{
+    color: aliceblue;
+}
+/* main{
+    
+} */
+.active{
+    color: aliceblue !important;
+    transition: 0.3s all ease-in-out;
+    cursor: default !important;
+    background-color: rgb(182, 203, 246) !important;
+    border-radius: 3px;
+}
+
+.tab{
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    align-items: center;
+}
+.tablinks{
+    width: 200px;
+    background: none;
+    border: none;
+    text-align: left;
+    padding: 10px;
+    font-weight: 600 !important;
+}
+.tablinks:hover{
+    background-color: rgb(59, 92, 160);
+    color: aliceblue;
+    transition: all 0.35s ease-in-out;
+}
+.hidden{
+    display: none;
+}
