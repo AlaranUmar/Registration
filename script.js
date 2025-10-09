@@ -1,5 +1,5 @@
 // +=
-localStorage.clear()
+// localStorage.clear()
 const Signupform = document.querySelector(".signupform");
 const signuplink = document.querySelector("#signuplink");
 const signupformcont = document.querySelector(".signupformcont");
@@ -19,9 +19,10 @@ let loginpassword = document.getElementById("loginpassword");
 let password = document.getElementById("password");
 let role = document.getElementById("user");
 
-let users = JSON.parse(localStorage.getItem("Users")) || [{ id: 1, role: "Admin", Firstname: "Umar", Lastname: "Alaran", email: "umar@school.com", password: "123"}];
+let users = JSON.parse(localStorage.getItem("Users")) || [{ id: "ADM-2025-001", role: "Admin", Firstname: "Umar", Lastname: "Alaran", email: "umar@school.com", password: "123"}];
 localStorage.setItem("Users", JSON.stringify(users))
 let Students = JSON.parse(localStorage.getItem("Students")) || [];
+let Lecturers = JSON.parse(localStorage.getItem("Lecturers")) || [];
 
 
 
@@ -30,7 +31,7 @@ Signupform?.addEventListener("submit", function (e) {
 
     let Userobject;
     Userobject = {
-        id: generateID(),
+        id: generateID(role.value.trim()),
         role: role.value.trim(),
         Firstname: firstname.value.trim(),
         Lastname: lastname.value.trim(),
@@ -38,17 +39,23 @@ Signupform?.addEventListener("submit", function (e) {
         password: password.value.trim(),
     };
 
-    if (Userobject.role === "student") {
-        localStorage.setItem("Students", JSON.stringify(Students))
-    }
     duplicate = users.find(user => user.email === email.value.trim());
     if (duplicate) {
         alert("This email has been registered by another account");
     } else {
-        Students.push(Userobject);
-        users.push(Userobject);
-        localStorage.setItem("Students", JSON.stringify(Students));
-        localStorage.setItem("Users", JSON.stringify(users));
+        if (Userobject.role === "student") {
+            Students.push(Userobject);
+            users.push(Userobject);
+            localStorage.setItem("Students", JSON.stringify(Students));
+            localStorage.setItem("Users", JSON.stringify(users));
+
+        }
+        if (Userobject.role === "lecturer") {
+            Lecturers.push(Userobject);
+            users.push(Userobject);
+            localStorage.setItem("Lecturers", JSON.stringify(Lecturers));
+            localStorage.setItem("Users", JSON.stringify(users));
+        }
         alert("Account created successfully");
         togglevisibility(loginformcont);
         togglevisibility(signupformcont);
@@ -116,10 +123,16 @@ function togglevisibility(element) {
         element.classList.add("shows");
     }
 }
-function generateID() {
-    const students = JSON.parse(localStorage.getItem("Students")) || [];
-    const nextNumber = (students.length + 1).toString().padStart(3, "0");
-    return `STD-${new Date().getFullYear()}-${nextNumber}`;
+function generateID(role) {
+    if (role === "student") {
+        const students = JSON.parse(localStorage.getItem("Students")) || [];
+        const nextNumber = (students.length + 1).toString().padStart(3, "0");
+        return `STD-${new Date().getFullYear()}-${nextNumber}`;
+    } else if (role === "lecturer") {
+        const lecturers = JSON.parse(localStorage.getItem("Lecturers")) || [];
+        const nextNumber = (lecturers.length + 1).toString().padStart(3, "0");
+        return `LECT-${new Date().getFullYear()}-${nextNumber}`
+    }
 }
 
 

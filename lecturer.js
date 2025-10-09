@@ -5,7 +5,6 @@ document.querySelector("html").style.background = "rgb(182, 203, 246)"
 
 
 const currentUser = JSON.parse(localStorage.getItem("currentUser"));
-console.log(currentUser)
 if (!currentUser || currentUser.role !== "lecturer") {
     alert("You must be logged in to access this page");
     window.location.href = "index.html";
@@ -21,7 +20,7 @@ if (!currentUser || currentUser.role !== "lecturer") {
     const lectoverlay = document.querySelector(".lectoverlay");
     const closeoverlay = document.getElementById("closeoverlay")
     const openoverlay = document.getElementById("openoverlay")
-    const logoutbtn = document.getElementById("logoutbtn")
+    const logoutbtn = document.querySelector(".logoutbtn")
     const main = document.querySelector("main")
     
 
@@ -53,24 +52,19 @@ if (!currentUser || currentUser.role !== "lecturer") {
     });
     logoutbtn.addEventListener("click", function () {
         logout();
-        console.log("logged out")
     })
     function logout() {
         localStorage.removeItem("currentUser")
         window.location.href = "index.html";
-
     }
-    
-    // window.addEventListener("beforeunload", function () {
-    //     logout();
-    // });
 
 
 
 
 
-    const username = currentUser[1];
-    const role = currentUser[2];
+
+    const username = currentUser.user;
+    const role = currentUser.role;
     lecturerName.innerText = `Welcome ${username}, you are logged in as ${role}`;
 
     let users = JSON.parse(localStorage.getItem("Users"));
@@ -78,10 +72,10 @@ if (!currentUser || currentUser.role !== "lecturer") {
 
 
 
+    let Lecturers = JSON.parse(localStorage.getItem("Lecturers")) || [];
     let Courses = JSON.parse(localStorage.getItem("Courses")) || [];
     lectoverlay.addEventListener("submit", function (e) {
         e.preventDefault();
-        console.log(courseCode.value, courseName.value, department.value, courseUnit.value, semester.value);
         Courses.push({
             courseCode: courseCode.value.trim(),
             courseName: courseName.value.trim(),
@@ -90,12 +84,10 @@ if (!currentUser || currentUser.role !== "lecturer") {
             semester: semester.value.trim(),
         });
         localStorage.setItem("Courses", JSON.stringify(Courses));
-        // alert("Courses registered successfully");
         togglevisibility(alertcourse);
         setTimeout(() => {
             togglevisibility(alertcourse);
         }, 3000);
         lectoverlay.reset();
     });
-    console.log(Courses)
 

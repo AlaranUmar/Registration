@@ -101,4 +101,9 @@ select{
 .hidden {
     opacity: 0;
     visibility: hidden;
+    max-height: 0px;
+    max-width: 0px;
+    margin: 0;
+    padding: 0;
+    pointer-events: none;
 }

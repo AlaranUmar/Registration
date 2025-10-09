@@ -1,0 +1,19 @@
+::before,
+::after {
+    box-sizing: border-box;
+}
+body{
+    background: yellow;
+}
+h1{
+    position: relative;
+}
+h1::before{
+    content: "";
+    height: 4px;
+    width: 50px; 
+    background-color: red;
+    position: absolute;
+    top: 100%;
+    left: 0;
+}

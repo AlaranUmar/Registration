@@ -7,13 +7,17 @@
     transition: all 1s ease-in-out;
 
 }
+:root{
+    --bg-white: #e8dfec;
+    --bg-main: #e8dfec;
+}
 
 body{
     min-height: 100vh;
     display: flex;
     justify-content: center;
     align-items: center;
-    background-color: rgb(182, 203, 246) !important;
+    background:var() !important;
     position: relative;
 }
 main{
@@ -70,7 +74,6 @@ select{
     gap: 20px;
 }
 .shows{
-    /* display: flex ; */
     opacity: 1 ;
     visibility: visible ;
 }
